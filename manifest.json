@@ -1,0 +1,10 @@
+{
+  "name": "AniStudio - 2D Animation Studio",
+  "short_name": "AniStudio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c1017",
+  "theme_color": "#111722",
+  "orientation": "landscape",
+  "icons": []
+}

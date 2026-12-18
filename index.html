@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#11151d"><link rel="manifest" href="manifest.json">
+<title>AniStudio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">A</span><div><b>AniStudio</b><small>2D Animation Studio</small></div></div>
+  <div class="top-actions"><button id="newBtn" title="New project">＋ <span>New</span></button><button id="saveBtn" title="Save project">↓ <span>Save</span></button><button id="openBtn" title="Open project">↥ <span>Open</span></button><button id="exportBtn" class="primary">Export PNG</button></div>
+</header>
+<main>
+ <section class="workspace">
+  <aside class="tools">
+   <button class="tool active" data-tool="brush" title="Pencil">✎<small>Pencil</small></button>
+   <button class="tool" data-tool="eraser" title="Eraser">◩<small>Eraser</small></button>
+   <button class="tool" id="undoBtn" title="Undo">↶<small>Undo</small></button>
+   <button class="tool" id="redoBtn" title="Redo">↷<small>Redo</small></button>
+   <div class="tool-sep"></div>
+   <label class="color-wrap" title="Brush color"><input type="color" id="color" value="#f4f6fb"><small>Color</small></label>
+   <label class="size-wrap"><small>Size</small><input id="size" type="range" min="1" max="40" value="5"><output id="sizeVal">5</output></label>
+  </aside>
+  <section class="canvas-area">
+   <div class="canvas-head"><div><b id="projectTitle">Untitled animation</b><span id="frameLabel">Frame 1</span></div><div class="canvas-tools"><button id="onionBtn" class="toggle">◉ Onion skin: Off</button><button id="clearBtn">Clear frame</button></div></div>
+   <div class="canvas-stage" id="stage"><canvas id="paper" width="960" height="540"></canvas><canvas id="ink" width="960" height="540"></canvas><div class="stage-hint" id="hint">Draw here</div></div>
+   <div class="canvas-foot"><span>960 × 540</span><span>Draw with your finger or stylus</span><button id="fitBtn">Fit canvas</button></div>
+  </section>
+ </section>
+ <section class="timeline-panel">
+  <div class="timeline-top"><div class="section-title">TIMELINE <span id="frameCount">1 frame</span></div><div class="timeline-actions"><button id="addFrame">＋ Add frame</button><button id="duplicateFrame">▣ Duplicate</button><button id="deleteFrame">− Delete</button></div></div>
+  <div class="playbar"><button id="playBtn" class="play">▶ Play</button><label>FPS <input id="fps" type="number" min="1" max="24" value="12"></label><span class="play-spacer"></span><span id="playStatus">Stopped</span></div>
+  <div id="frames" class="frames"></div>
+ </section>
+</main>
+<input type="file" id="fileInput" accept=".anistudio,.json,application/json" hidden>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
